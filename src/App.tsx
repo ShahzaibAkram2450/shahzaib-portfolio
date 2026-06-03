@@ -18,26 +18,31 @@ import {
   Laptop,
   CheckCircle,
   Hash,
-  Sparkles
+  Sparkles,
+  ArrowUp
 } from "lucide-react";
 
 import { BIO, PROJECTS, EXPERIENCE, SKILL_GROUPS, EDUCATION, CERTIFICATIONS } from "./data";
+import { motion, AnimatePresence } from "motion/react";
 import ThemeToggle from "./components/ThemeToggle";
 import ProjectDeepDive from "./components/ProjectDeepDive";
 import InteractiveTerminal from "./components/InteractiveTerminal";
 import ContactCard from "./components/ContactCard";
 import CommandPalette from "./components/CommandPalette";
+import CustomCursor from "./components/CustomCursor";
 
 export default function App() {
   const [terminalSession, setTerminalSession] = useState<"drone" | "cryptography" | "cloud">("drone");
   const [activeMenuSection, setActiveMenuSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [contactMessage, setContactMessage] = useState("");
   const [messageSent, setMessageSent] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      setShowBackToTop(window.scrollY > 400);
       
       // Determine active section for simple indicator
       const sections = ["home", "inside", "shipped", "longer", "tools"];
@@ -128,6 +133,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-sans antialiased text-zinc-800 bg-stone-50/40 dark:text-zinc-350 dark:bg-zinc-950 selection:bg-zinc-200 dark:selection:bg-zinc-800 transition-colors duration-300">
+      <CustomCursor />
       
       {/* GLOBAL HUD / HEADER NAVIGATION */}
       <header 
@@ -143,7 +149,11 @@ export default function App() {
           <a 
             id="brand-signature-link"
             href="#home-section" 
-            className="font-mono text-xs font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-2"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("home-section")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="font-mono text-xs font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-2 cursor-pointer"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>shahzaib_m_akram_</span>
@@ -162,7 +172,11 @@ export default function App() {
                 id={`nav-link-${section.id}`}
                 key={section.id}
                 href={`#${section.id}-section`}
-                className={`px-2.5 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById(`${section.id}-section`)?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className={`px-2.5 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-150 cursor-pointer
                   ${activeMenuSection === section.id 
                     ? "text-zinc-950 font-bold dark:text-zinc-50 bg-zinc-100/80 dark:bg-zinc-900/50" 
                     : ""
@@ -189,10 +203,29 @@ export default function App() {
         
         {/* HOMEPAGE HERO / INTRODUCTION SECTION */}
         <section id="home-section" className="relative pt-4 scroll-mt-24 print:hidden">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.12
+                }
+              }
+            }}
+          >
             
             {/* Tile 1: About & Bio - Span 2 cols, 2 rows */}
-            <div className="col-span-1 md:col-span-2 md:row-span-2 bg-zinc-50 border border-zinc-200/80 dark:bg-zinc-900/40 dark:border-zinc-800 rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6 shadow-sm transition-all duration-300 hover:border-zinc-350 dark:hover:border-zinc-700">
+            <motion.div 
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
+              className="col-span-1 md:col-span-2 md:row-span-2 bg-zinc-50 border border-zinc-200/80 dark:bg-zinc-900/40 dark:border-zinc-800 rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6 shadow-sm transition-all duration-300 hover:border-zinc-350 dark:hover:border-zinc-700 hover:-translate-y-1 hover:scale-[1.005] hover:shadow-md"
+            >
               <div className="space-y-4">
                 <div className="space-y-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -252,10 +285,16 @@ export default function App() {
                   <span>Download CV</span>
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* Tile 2: Location Block - Span 1 col, 1 row */}
-            <div className="col-span-1 bg-zinc-950 select-none dark:bg-zinc-900/90 rounded-3xl p-6 text-white flex flex-col justify-between min-h-[190px] overflow-hidden relative shadow-md">
+            <motion.div 
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
+              className="col-span-1 bg-zinc-950 select-none dark:bg-zinc-900/90 rounded-3xl p-6 text-white flex flex-col justify-between min-h-[190px] overflow-hidden relative shadow-md border border-transparent transition-all duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-lg hover:border-zinc-800 dark:hover:border-zinc-750"
+            >
               <div className="z-10 relative">
                 <p className="text-[10px] font-mono uppercase opacity-55 tracking-wider mb-1">Based In</p>
                 <p className="text-[17px] font-display font-medium text-white tracking-tight">{BIO.contact.location}</p>
@@ -276,10 +315,16 @@ export default function App() {
                 <p className="text-xs font-mono font-medium opacity-85">GMT+5 · Rawalpindi</p>
                 <p className="text-[9.5px] font-mono opacity-50">Pakistan (FAST-NUCES '26)</p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Tile 3: Social & Digital Coordinates */}
-            <div className="col-span-1 bg-zinc-50 border border-zinc-200/80 dark:bg-zinc-900/40 dark:border-zinc-800 rounded-3xl p-6 flex flex-col justify-between min-h-[190px] shadow-sm hover:border-zinc-350 dark:hover:border-zinc-750 transition-all duration-300">
+            <motion.div 
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
+              className="col-span-1 bg-zinc-50 border border-zinc-200/80 dark:bg-zinc-900/40 dark:border-zinc-800 rounded-3xl p-6 flex flex-col justify-between min-h-[190px] shadow-sm hover:border-zinc-350 dark:hover:border-zinc-750 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md"
+            >
               <div className="space-y-2">
                 <span className="text-[10px] font-mono uppercase text-zinc-400 dark:text-zinc-500 tracking-wider">Social Coordinates</span>
                 <p className="text-xs text-zinc-500 dark:text-zinc-450 font-sans leading-relaxed">
@@ -287,10 +332,16 @@ export default function App() {
                 </p>
               </div>
               <ContactCard />
-            </div>
+            </motion.div>
 
             {/* Tile 4: Featured Drone Project Showcase - Span 2 cols, 1 row */}
-            <div className="col-span-1 md:col-span-2 bg-gradient-to-br from-zinc-50 to-zinc-100/70 border border-zinc-200/85 dark:from-zinc-900/30 dark:to-zinc-900/10 dark:border-zinc-800 rounded-3xl p-6 md:p-8 flex items-center justify-between gap-6 hover:border-zinc-350 dark:hover:border-zinc-700 transition-all duration-300">
+            <motion.div 
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
+              className="col-span-1 md:col-span-2 bg-gradient-to-br from-zinc-50 to-zinc-100/70 border border-zinc-200/85 dark:from-zinc-900/30 dark:to-zinc-900/10 dark:border-zinc-800 rounded-3xl p-6 md:p-8 flex items-center justify-between gap-6 hover:border-zinc-350 dark:hover:border-zinc-700 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.005] hover:shadow-md"
+            >
               <div className="space-y-3 flex-1">
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
@@ -330,9 +381,9 @@ export default function App() {
                   33.68° N
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-          </div>
+          </motion.div>
         </section>
 
         {/* PRINT SPECIAL PAGE-BREAK / RESUME SUMMARY (Only visible in CSS Print flow) */}
@@ -406,7 +457,7 @@ export default function App() {
                   <div
                     id={`project-item-card-${p.id}`}
                     key={p.id}
-                    className="p-4 border border-zinc-200/60 dark:border-zinc-850 rounded-xl bg-white/40 dark:bg-zinc-900/10 hover:shadow-sm transition-all duration-200 space-y-2.5"
+                    className="p-4 border border-zinc-200/60 dark:border-zinc-850 rounded-xl bg-white/40 dark:bg-zinc-900/10 hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-1 hover:scale-[1.015] transition-all duration-300 space-y-2.5 shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h4 className="font-display font-bold text-xs md:text-[13px] text-zinc-950 dark:text-zinc-100">
@@ -446,7 +497,7 @@ export default function App() {
                   <div
                     id={`experience-card-${exp.id}`}
                     key={exp.id}
-                    className="p-4 border border-zinc-200/60 dark:border-zinc-850 rounded-xl bg-white/40 dark:bg-zinc-900/10 hover:shadow-sm transition-all duration-200 space-y-2.5"
+                    className="p-4 border border-zinc-200/60 dark:border-zinc-850 rounded-xl bg-white/40 dark:bg-zinc-900/10 hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 hover:-translate-y-1 hover:scale-[1.015] transition-all duration-300 space-y-2.5 shadow-sm"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-1.5">
@@ -488,7 +539,7 @@ export default function App() {
                   <div
                     id={`project-item-card-${p.id}`}
                     key={p.id}
-                    className="p-4 border border-zinc-200/60 dark:border-zinc-800/85 rounded-xl bg-white/40 dark:bg-zinc-900/10 hover:shadow-sm transition-all duration-200 space-y-2.5"
+                    className="p-4 border border-zinc-200/60 dark:border-zinc-800/85 rounded-xl bg-white/40 dark:bg-zinc-900/10 hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-750 hover:-translate-y-1 hover:scale-[1.015] transition-all duration-300 space-y-2.5 shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <h4 className="font-display font-bold text-xs md:text-[13px] text-zinc-950 dark:text-zinc-100">
@@ -689,7 +740,7 @@ export default function App() {
           <div className="pt-2 border-t border-zinc-200/55 dark:border-zinc-800/80">
             <form onSubmit={handleContactSubmit} className="space-y-4 max-w-xl">
               <p className="font-sans text-xs text-zinc-650 dark:text-zinc-400 leading-normal text-justify">
-                If you are a recruiter, hiring manager, or developer looking to discuss low-latency networks, full-stack React projects, or internship openings, drop an instant memo below!
+                If you are a recruiter, hiring manager, or developer looking to discuss low-latency networks, full-stack React projects, or work opportunities, drop an instant memo below!
               </p>
               
               <div className="space-y-1">
@@ -755,7 +806,11 @@ export default function App() {
             <span>© 2026 Shahzaib Muhammad Akram. All rights copyleft.</span>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1 text-[9.5px] opacity-75 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition-all duration-200 cursor-help" title="If my calculations are correct, when this baby hits 88 mph, you're gonna see some serious stuff.">
+              <span>⏱️ 1.21 GW · 88 MPH</span>
+            </div>
+            <span className="text-zinc-300 dark:text-zinc-800">•</span>
             <div className="flex items-center gap-1">
               <span>Made with React 19 & Tailwind v4</span>
               <Heart className="w-3 h-3 text-rose-500 fill-rose-500/80 animate-pulse ml-0.5" />
@@ -764,6 +819,24 @@ export default function App() {
         </footer>
 
       </main>
+
+      {/* Floating Back to Top Button */}
+      <AnimatePresence>
+        {showBackToTop && (
+          <motion.button
+            id="back-to-top-btn"
+            initial={{ opacity: 0, scale: 0.85, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.85, y: 10 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="fixed bottom-6 right-6 z-50 p-2.5 rounded-full bg-zinc-900 border border-zinc-805 text-zinc-100 hover:text-white dark:bg-white dark:border-zinc-200 dark:text-zinc-900 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer group flex items-center justify-center"
+            title="Back to Top"
+          >
+            <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform duration-250" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
