@@ -19,20 +19,23 @@ import {
   CheckCircle,
   Hash,
   Sparkles,
-  ArrowUp
+  ArrowUp,
+  Bot,
+  Layers,
+  Cpu
 } from "lucide-react";
 
 import { BIO, PROJECTS, EXPERIENCE, SKILL_GROUPS, EDUCATION, CERTIFICATIONS } from "./data";
 import { motion, AnimatePresence } from "motion/react";
 import ThemeToggle from "./components/ThemeToggle";
 import ProjectDeepDive from "./components/ProjectDeepDive";
-import InteractiveTerminal from "./components/InteractiveTerminal";
+import InteractiveTerminal, { SessionType } from "./components/InteractiveTerminal";
 import ContactCard from "./components/ContactCard";
 import CommandPalette from "./components/CommandPalette";
 import CustomCursor from "./components/CustomCursor";
 
 export default function App() {
-  const [terminalSession, setTerminalSession] = useState<"drone" | "cryptography" | "cloud">("drone");
+  const [terminalSession, setTerminalSession] = useState<SessionType>("ai-agent");
   const [activeMenuSection, setActiveMenuSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -44,7 +47,6 @@ export default function App() {
       setScrolled(window.scrollY > 40);
       setShowBackToTop(window.scrollY > 400);
       
-      // Determine active section for simple indicator
       const sections = ["home", "inside", "shipped", "longer", "tools"];
       for (const section of sections) {
         const el = document.getElementById(`${section}-section`);
@@ -62,7 +64,7 @@ export default function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleRunSimulation = (id: "drone" | "cryptography" | "cloud") => {
+  const handleRunSimulation = (id: SessionType) => {
     setTerminalSession(id);
     const terminalOpt = document.getElementById(`term-opt-${id}`);
     terminalOpt?.click();
@@ -121,7 +123,6 @@ export default function App() {
     const subject = "Memo from Portfolio Visitor";
     const mailtoUrl = `mailto:${emailRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(contactMessage)}`;
     
-    // Trigger standard mail client transmission
     window.location.href = mailtoUrl;
     
     setMessageSent(true);
@@ -234,7 +235,7 @@ export default function App() {
                   </span>
                   <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
                     Software Engineer <br/>
-                    <span className="text-zinc-400 dark:text-zinc-500 font-medium font-sans">& Architect.</span>
+                    <span className="text-zinc-400 dark:text-zinc-500 font-medium font-sans">& Full-Stack Architect.</span>
                   </h1>
                 </div>
                 
@@ -300,7 +301,7 @@ export default function App() {
                 <p className="text-[17px] font-display font-medium text-white tracking-tight">{BIO.contact.location}</p>
               </div>
               
-              {/* Subtle geographic mapping circular pattern */}
+              {/* Geographic mapping circular pattern */}
               <div className="absolute bottom-0 right-0 opacity-20 transform translate-x-4 translate-y-4 text-emerald-400">
                 <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
                   <circle cx="12" cy="12" r="10" />
@@ -312,7 +313,7 @@ export default function App() {
               </div>
 
               <div className="z-10 relative mt-4">
-                <p className="text-xs font-mono font-medium opacity-85">GMT+5 · Rawalpindi</p>
+                <p className="text-xs font-mono font-medium opacity-85">GMT+5 · Islamabad / Rawalpindi</p>
                 <p className="text-[9.5px] font-mono opacity-50">Pakistan (FAST-NUCES '26)</p>
               </div>
             </motion.div>
@@ -328,13 +329,13 @@ export default function App() {
               <div className="space-y-2">
                 <span className="text-[10px] font-mono uppercase text-zinc-400 dark:text-zinc-500 tracking-wider">Social Coordinates</span>
                 <p className="text-xs text-zinc-500 dark:text-zinc-450 font-sans leading-relaxed">
-                  Connect instantly or copy my digital credentials.
+                  Connect on LinkedIn & GitHub or copy direct credentials.
                 </p>
               </div>
               <ContactCard />
             </motion.div>
 
-            {/* Tile 4: Featured Drone Project Showcase - Span 2 cols, 1 row */}
+            {/* Tile 4: Featured AI Voice & Dispute Systems - Span 2 cols, 1 row */}
             <motion.div 
               variants={{
                 hidden: { opacity: 0, y: 15 },
@@ -344,41 +345,42 @@ export default function App() {
             >
               <div className="space-y-3 flex-1">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                    Latest Showcase
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    Latest Engineering at Xandec
                   </span>
                   <h3 className="font-display font-bold text-base md:text-lg text-zinc-950 dark:text-zinc-50 leading-tight mt-1">
-                    Cloud Drone GCS DaaS
+                    AI Outbound Call Agent & Dispute Portal
                   </h3>
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-450 leading-normal text-justify">
-                  A high-performance Ground Control Station enabling real-time telemetry extraction & sub-second WebRTC video processing.
+                  Automating NSA medical dispute resolution and post-determination payer follow-ups using OpenAI Realtime and Amazon Chime PSTN audio.
                 </p>
                 <div className="pt-1.5 flex gap-1.5">
                   <button
-                    id="bento-run-drone-simulation"
+                    id="bento-run-ai-agent-simulation"
                     onClick={() => {
-                      handleRunSimulation("drone");
+                      handleRunSimulation("ai-agent");
                       document.getElementById("sandbox-simulator")?.scrollIntoView({ behavior: "smooth" });
                     }}
                     className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900 font-mono text-[9px] font-bold rounded-lg hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-sm"
                   >
-                    <span>Run Telemetry simulation</span>
+                    <span>Run AI Agent Stream</span>
                     <ArrowRight className="w-2.5 h-2.5" />
                   </button>
                 </div>
               </div>
 
-              {/* Graphical mini radar frame */}
+              {/* Graphical audio visualizer frame */}
               <div className="hidden sm:flex w-24 h-24 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex-shrink-0 items-center justify-center relative overflow-hidden shadow-sm">
-                <div className="w-16 h-16 rounded-full border border-zinc-150 dark:border-zinc-850 absolute animate-ping opacity-25" />
-                <div className="w-10 h-10 rounded-full border border-indigo-400/40 dark:border-indigo-500/40 flex items-center justify-center">
-                  <div className="w-4 h-4 rounded-full bg-indigo-500/20 flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                  </div>
+                <div className="flex items-end gap-1 h-10">
+                  <span className="w-1.5 bg-emerald-500/70 rounded-full animate-pulse h-4" />
+                  <span className="w-1.5 bg-emerald-500/90 rounded-full animate-pulse h-8" />
+                  <span className="w-1.5 bg-emerald-500 rounded-full animate-pulse h-6" />
+                  <span className="w-1.5 bg-emerald-500/80 rounded-full animate-pulse h-10" />
+                  <span className="w-1.5 bg-emerald-500/60 rounded-full animate-pulse h-5" />
                 </div>
                 <div className="absolute top-2 right-2 text-[8px] font-mono text-zinc-400 dark:text-zinc-650 tracking-tighter">
-                  33.68° N
+                  PSTN + AI
                 </div>
               </div>
             </motion.div>
@@ -386,7 +388,7 @@ export default function App() {
           </motion.div>
         </section>
 
-        {/* PRINT SPECIAL PAGE-BREAK / RESUME SUMMARY (Only visible in CSS Print flow) */}
+        {/* PRINT SPECIAL RESUME SUMMARY (Only visible in CSS Print flow) */}
         <section className="hidden print:block pt-4 space-y-4 text-xs">
           <div className="border-b-2 border-zinc-800 pb-3 flex justify-between items-end">
             <div>
@@ -394,13 +396,13 @@ export default function App() {
               <p className="text-sm font-mono text-zinc-650">{BIO.title}</p>
             </div>
             <div className="text-right text-xs font-mono text-zinc-600">
-              <p>{BIO.contact.email}</p>
-              <p>{BIO.contact.phone}</p>
+              <p>{BIO.contact.email} | {BIO.contact.phone}</p>
+              <p>{BIO.contact.linkedin} | {BIO.contact.github}</p>
               <p>{BIO.contact.location}</p>
             </div>
           </div>
           <div>
-            <h3 className="text-sm font-mono font-bold uppercase underline">Profile & Career Objective</h3>
+            <h3 className="text-sm font-mono font-bold uppercase underline">Profile & Engineering Focus</h3>
             <p className="mt-1 text-justify leading-relaxed">{BIO.longerVersion}</p>
           </div>
         </section>
@@ -422,38 +424,38 @@ export default function App() {
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs font-semibold text-zinc-400">#02_</span>
               <h2 className="font-display font-bold text-lg md:text-xl text-zinc-900 dark:text-zinc-100">
-                Connection Sandbox
+                Live Pipeline Sandbox
               </h2>
             </div>
             <span className="hidden sm:inline font-mono text-[10px] text-zinc-400">
-              Toggle sessions down from dropdown inside
+              Interactive execution of AI voice agent, drone telemetry, cryptographic handshake & cloud stress
             </span>
           </div>
-          <InteractiveTerminal />
+          <InteractiveTerminal initialSession={terminalSession} />
         </section>
 
-        {/* THINGS SHIPPED (RESUME PROJECTS, INTERNSHIPS, FREELANCE) */}
+        {/* THINGS SHIPPED (RESUME PROJECTS, INTERNSHIPS, EXPERIENCE) */}
         <section id="shipped-section" className="scroll-mt-24 space-y-6">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-semibold text-zinc-400">#03_</span>
             <h2 className="font-display font-bold text-lg md:text-xl text-zinc-900 dark:text-zinc-100">
-              Things I've Shipped
+              Things I've Shipped & Built
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 border-t border-zinc-200/55 dark:border-zinc-800/80">
             
-            {/* Column A: Featured Architectured Designs */}
+            {/* Column A: Flagship AI & Systems Projects */}
             <div className="space-y-5">
               <div className="flex items-center gap-2 border-b border-zinc-200/50 pb-2 dark:border-zinc-900">
                 <span className="font-mono text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
-                  Featured Systems
+                  Featured Systems & AI
                 </span>
                 <span className="h-px bg-zinc-200/70 flex-1 dark:bg-zinc-800" />
               </div>
               
               <div className="space-y-4 text-justify">
-                {PROJECTS.filter(p => ["fyp-drone", "scalable-web", "secure-e2ee"].includes(p.id)).map((p) => (
+                {PROJECTS.filter(p => ["nsa-portal", "ai-call-agent", "fyp-drone"].includes(p.id)).map((p) => (
                   <div
                     id={`project-item-card-${p.id}`}
                     key={p.id}
@@ -483,11 +485,11 @@ export default function App() {
               </div>
             </div>
 
-            {/* Column B: Professional Deployments (Experience) */}
+            {/* Column B: Professional Experience (Xandec, Aartec, Nexium) */}
             <div className="space-y-5">
               <div className="flex items-center gap-2 border-b border-zinc-200/50 pb-2 dark:border-zinc-900">
                 <span className="font-mono text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
-                  Active Internships
+                  Professional Experience
                 </span>
                 <span className="h-px bg-zinc-200/70 flex-1 dark:bg-zinc-800" />
               </div>
@@ -509,7 +511,7 @@ export default function App() {
                         </span>
                       </div>
                       <p className="font-mono text-[9px] text-zinc-500">
-                        {exp.company} • {exp.period}
+                        {exp.company} • {exp.period} • {exp.location}
                       </p>
                     </div>
                     {/* Compact bullets */}
@@ -525,17 +527,17 @@ export default function App() {
               </div>
             </div>
 
-            {/* Column C: Personal Utilities and Formative Systems */}
+            {/* Column C: Cloud, Security & Mobile Systems */}
             <div className="space-y-5">
               <div className="flex items-center gap-2 border-b border-zinc-200/50 pb-2 dark:border-zinc-900">
                 <span className="font-mono text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
-                  Utilities & Tools
+                  Cloud, Crypto & Mobile
                 </span>
                 <span className="h-px bg-zinc-200/70 flex-1 dark:bg-zinc-800" />
               </div>
 
               <div className="space-y-4">
-                {PROJECTS.filter(p => ["freefuel", "contapp"].includes(p.id)).map((p) => (
+                {PROJECTS.filter(p => ["scalable-web", "secure-e2ee", "contapp"].includes(p.id)).map((p) => (
                   <div
                     id={`project-item-card-${p.id}`}
                     key={p.id}
@@ -563,10 +565,10 @@ export default function App() {
                   </div>
                 ))}
 
-                {/* Micro educational timeline widget */}
+                {/* Micro certification highlight widget */}
                 <div className="p-4 border border-zinc-100 dark:border-zinc-900 rounded-xl bg-zinc-50/50 dark:bg-zinc-950/20 text-[10px] space-y-2">
                   <span className="font-mono text-[9px] font-bold tracking-wider text-zinc-500 dark:text-zinc-400 block uppercase">
-                    Certification Highlights
+                    Certifications
                   </span>
                   {CERTIFICATIONS.map(cert => (
                     <div key={cert.id} className="space-y-0.5">
@@ -587,7 +589,22 @@ export default function App() {
 
         {/* PRINT FLAGGED PROJECTS LISTINGS IN DETAIL */}
         <section className="hidden print:block space-y-4 text-xs">
-          <h3 className="text-sm font-mono font-bold uppercase underline pb-1">Primary Projects</h3>
+          <h3 className="text-sm font-mono font-bold uppercase underline pb-1">Professional Experience</h3>
+          {EXPERIENCE.map((exp) => (
+            <div key={exp.id} className="mb-3">
+              <div className="flex justify-between font-bold text-[11px]">
+                <span>{exp.role} — {exp.company} ({exp.location})</span>
+                <span>{exp.period}</span>
+              </div>
+              <ul className="mt-1 list-disc ml-4 space-y-0.5">
+                {exp.bullets.map((b, idx) => (
+                  <li key={idx} className="text-justify leading-relaxed">{b}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <h3 className="text-sm font-mono font-bold uppercase underline pb-1 pt-2">Projects</h3>
           {PROJECTS.map((p) => (
             <div key={p.id} className="mb-3">
               <div className="flex justify-between font-bold text-[11px]">
@@ -613,7 +630,7 @@ export default function App() {
           </div>
 
           <div className="pt-2 border-t border-zinc-200/55 dark:border-zinc-800/80 font-sans text-xs md:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400 text-justify flow-root">
-            {/* Education timeline - floated on md screens and larger to let narrative text wrap around it */}
+            {/* Education timeline - floated on md screens */}
             <div className="w-full md:float-right md:w-[300px] md:ml-6 md:mb-4 p-4 mb-6 md:mb-0 border border-zinc-250/50 dark:border-zinc-850 rounded-xl bg-white/40 dark:bg-zinc-900/10 space-y-4 shrink-0">
               <span className="font-mono text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block">
                 Academic Background
@@ -634,19 +651,19 @@ export default function App() {
             </div>
 
             <p className="mb-4">
-              I am a final-year Software Engineering student at FAST-NUCES, graduating in June 2026, with a strong focus on full-stack development, cloud infrastructure, DevOps, and AI-powered systems. I enjoy building scalable applications that combine modern web technologies with real-world engineering challenges, ranging from cloud-native platforms to autonomous drone systems.
+              I am a Software Engineering student at FAST-NUCES (2022–2026) with a deep passion for full-stack engineering, distributed systems, cloud infrastructure, and AI automation. I thrive on building end-to-end architectures that unite responsive user experiences with high-throughput backend services and real-time communication channels.
             </p>
             <p className="mb-4">
-              My interests lie in software architecture, distributed systems, backend engineering, and automation. I enjoy understanding how systems work beneath the surface—whether it's designing secure APIs, optimizing database performance, implementing CI/CD pipelines, or architecting reliable cloud deployments. I am particularly drawn to solving problems that require both software engineering fundamentals and practical system design.
+              At <strong>Xandec</strong>, I built the MVM Portal to automate complex No Surprises Act (NSA) medical billing dispute workflows—handling Open Negotiation, IDR submissions, and determinations with automated Gmail intake, OpenAI PDF data extraction, and Google Drive sync. To ensure ultra-reliable document processing under live daily volume, I separated the backend into independent API and background worker processes. Furthermore, I engineered an outbound AI voice agent bridging PSTN phone lines via Amazon Chime with OpenAI Realtime for live conversational payment follow-ups.
             </p>
             <p className="mb-4">
-              Through internships at <strong>Aartec</strong> and <strong>Nexium</strong>, I gained hands-on experience developing production-ready web and mobile applications using React, React Native, Next.js, Node.js, Supabase, Firebase, AWS, Docker, and modern deployment workflows. These experiences strengthened my ability to work across the entire stack, from user-facing interfaces to backend services, cloud infrastructure, and automation pipelines.
+              In previous roles at <strong>Aartec</strong> and <strong>Nexium</strong>, I developed production-ready mobile applications using React Native (Expo) with MongoDB and Firebase Authentication, and built AI-integrated web applications using Next.js, Tailwind CSS, Supabase, and automated Urdu blog summarization tools.
             </p>
             <p className="mb-4">
-              One of my most significant projects is a BVLOS Drone-as-a-Service platform that enables autonomous drone operations and AI-powered solar defect detection. The platform integrates real-time telemetry, WebRTC streaming, MQTT communication, cloud infrastructure, and computer vision systems. Building this project deepened my understanding of scalable architectures, real-time systems, AI integration, and the challenges of connecting physical devices with intuitive software experiences.
+              For my Final Year Project, I engineered a <strong>Cloud-Connected Drone-as-a-Service (DaaS)</strong> platform enabling Beyond Visual Line of Sight (BVLOS) operations. The system couples a custom Ground Control Station, MAVLink telemetry streams over cellular MQTT, sub-second WebRTC video, and OpenCV computer vision for automated defect inspection.
             </p>
             <p className="mb-0">
-              I am passionate about building products that are reliable, scalable, and impactful, while continuously learning new technologies and engineering practices that help turn complex ideas into practical solutions.
+              Whether designing fault-tolerant AWS architectures across Multiple AZs or engineering secure end-to-end encrypted protocols, I focus on shipping software that is reliable, scalable, and built for real-world impact.
             </p>
           </div>
         </section>
@@ -664,7 +681,7 @@ export default function App() {
             {/* Column 1: Monospace stack lists */}
             <div className="space-y-4">
               <p className="font-sans text-xs text-zinc-650 dark:text-zinc-400 leading-relaxed text-justify">
-                Here's a breakdown of the specific tech stacks, programming syntaxes, DevOps channels, and communication layers that I run in my day-to-day dev pipeline.
+                A breakdown of the programming languages, frontend/backend frameworks, DevOps channels, and communication layers that I use in production.
               </p>
 
               <div className="grid grid-cols-1 gap-3.5 pt-1">
@@ -689,28 +706,32 @@ export default function App() {
               </div>
             </div>
 
-            {/* Column 2: Things worth reading / Topics followed */}
+            {/* Column 2: Architecture & Topics */}
             <div className="p-5 border border-zinc-200/65 dark:border-zinc-850 rounded-xl bg-zinc-50/50 dark:bg-zinc-900/10 space-y-4">
               <span className="font-mono text-[9.5px] font-bold text-zinc-400 dark:text-zinc-505 uppercase tracking-wide block">
-                Things Worth Reading / Topics Followed
+                Engineering Paradigms & Core Patterns
               </span>
               <p className="font-sans text-[11px] text-zinc-500 leading-relaxed text-justify">
-                A short list of intellectual development branches, modern RFCs, and engineering guidelines that shape my building criteria:
+                Core architectural principles and communication designs that guide my system implementations:
               </p>
 
               <div className="space-y-3 font-sans text-xs">
                 {[
                   {
-                    title: "AWS VPC Multi-AZ Micro-segments",
-                    desc: "Isolating database clusters behind private networks and managing proxy routes via ALB target headers."
+                    title: "AI Voice & Realtime Streaming",
+                    desc: "Connecting PSTN voice gateways (Amazon Chime) with OpenAI Realtime WebSocket pipelines for low-latency tool-driven voice conversations."
                   },
                   {
-                    title: "Low-latency Telemetry Compression",
-                    desc: "Reducing visual drone drift inside live GCS environments by moving parameters over UDP-based protocol streams."
+                    title: "Decoupled API & Worker Queues",
+                    desc: "Splitting intensive document extraction and sync jobs into background workers to keep primary request APIs responsive under high case loads."
                   },
                   {
-                    title: "Diffie-Hellman Key Derivations",
-                    desc: "Fusing asymmetric public exchanges with temporary symmetric AES blocks to secure web sockets against intrusion."
+                    title: "Low-latency Telemetry & Video",
+                    desc: "Reducing visual drone drift inside live GCS environments by moving parameters over UDP-based protocol streams and WebRTC video."
+                  },
+                  {
+                    title: "AWS Multi-AZ VPC Isolation",
+                    desc: "Isolating database clusters behind private networks, managing IAM security, and auto-scaling EC2 instances behind Application Load Balancers."
                   }
                 ].map((item, idx) => (
                   <div key={idx} className="space-y-0.5 text-justify">
@@ -740,7 +761,7 @@ export default function App() {
           <div className="pt-2 border-t border-zinc-200/55 dark:border-zinc-800/80">
             <form onSubmit={handleContactSubmit} className="space-y-4 max-w-xl">
               <p className="font-sans text-xs text-zinc-650 dark:text-zinc-400 leading-normal text-justify">
-                If you are a recruiter, hiring manager, or developer looking to discuss low-latency networks, full-stack React projects, or work opportunities, drop an instant memo below!
+                If you are a recruiter, hiring manager, or engineering leader looking to discuss full-stack development, AI agent pipelines, cloud systems, or opportunities, send a direct memo below!
               </p>
               
               <div className="space-y-1">
@@ -748,7 +769,7 @@ export default function App() {
                   id="direct-message-input"
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
-                  placeholder="Hey Shahzaib, I saw your drone GCS deep dive and would love to connect about..."
+                  placeholder="Hey Shahzaib, I saw your work on the AI Outbound Agent & Drone DaaS platform and would love to connect about..."
                   rows={3}
                   className="w-full text-xs font-mono p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 rounded-lg focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-650 tracking-wide leading-relaxed focus:ring-1 focus:ring-zinc-400 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400"
                   required
@@ -773,7 +794,7 @@ export default function App() {
                   disabled={messageSent || !contactMessage.trim()}
                   className="flex items-center gap-1.5 px-4 py-2 font-mono text-[10px] rounded-lg border tracking-wide transition-all duration-150 font-bold
                              bg-zinc-950 hover:bg-zinc-850 border-zinc-950 text-zinc-50 disabled:opacity-40
-                             dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:border-zinc-100 dark:text-zinc-900"
+                             dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:border-zinc-100 dark:text-zinc-900 cursor-pointer"
                 >
                   <Send className="w-3 h-3" />
                   <span>TRANSMIT MEMO</span>
@@ -797,43 +818,62 @@ export default function App() {
               </div>
             </div>
           ))}
+
+          <h3 className="text-sm font-mono font-bold uppercase underline pb-1 pt-2">Technical Skills & Certifications</h3>
+          <div className="space-y-1">
+            {SKILL_GROUPS.map((grp, idx) => (
+              <p key={idx}><strong>{grp.category}:</strong> {grp.items.join(", ")}</p>
+            ))}
+            <p><strong>Certifications:</strong> {CERTIFICATIONS.map(c => `${c.name} (${c.issuer}, ${c.period})`).join("; ")}</p>
+          </div>
         </section>
 
-        {/* BOTTOM GLOBAL FOOTER */}
-        <footer className="pt-12 pb-6 border-t border-zinc-200/55 dark:border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-mono text-zinc-400 select-none print:hidden">
-          <div className="flex items-center gap-1.5">
-            <Code className="w-3.5 h-3.5 text-zinc-500" />
-            <span>© 2026 Shahzaib Muhammad Akram. All rights copyleft.</span>
+        {/* FOOTER */}
+        <footer className="pt-8 pb-12 border-t border-zinc-200/60 dark:border-zinc-850 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-zinc-500 dark:text-zinc-500 select-none print:hidden">
+          <div className="flex items-center gap-2">
+            <span>© {new Date().getFullYear()} Shahzaib Muhammad Akram</span>
+            <span>•</span>
+            <span className="text-zinc-400 dark:text-zinc-600">Built with React & Tailwind</span>
           </div>
-          
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1 text-[9.5px] opacity-75 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition-all duration-200 cursor-help" title="If my calculations are correct, when this baby hits 88 mph, you're gonna see some serious stuff.">
-              <span>⏱️ 1.21 GW · 88 MPH</span>
-            </div>
-            <span className="text-zinc-300 dark:text-zinc-800">•</span>
-            <div className="flex items-center gap-1">
-              <span>Made with React 19 & Tailwind v4</span>
-              <Heart className="w-3 h-3 text-rose-500 fill-rose-500/80 animate-pulse ml-0.5" />
-            </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              id="footer-export-json"
+              onClick={handleDownloadJSON}
+              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors flex items-center gap-1 cursor-pointer"
+              title="Download machine-readable JSON resume specification"
+            >
+              <Code className="w-3 h-3" />
+              <span>Export JSON</span>
+            </button>
+            <span>•</span>
+            <button
+              id="footer-print-view"
+              onClick={handlePrintResume}
+              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors flex items-center gap-1 cursor-pointer"
+              title="Open print dialog for physical or PDF resume"
+            >
+              <Printer className="w-3 h-3" />
+              <span>Print Resume</span>
+            </button>
           </div>
         </footer>
 
       </main>
 
-      {/* Floating Back to Top Button */}
+      {/* Back to top button */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
             id="back-to-top-btn"
-            initial={{ opacity: 0, scale: 0.85, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 10 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-6 right-6 z-50 p-2.5 rounded-full bg-zinc-900 border border-zinc-805 text-zinc-100 hover:text-white dark:bg-white dark:border-zinc-200 dark:text-zinc-900 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer group flex items-center justify-center"
-            title="Back to Top"
+            className="fixed bottom-6 right-6 p-2.5 rounded-full bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900 shadow-lg hover:scale-110 active:scale-95 transition-all z-30 print:hidden cursor-pointer"
+            title="Back to top"
           >
-            <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform duration-250" />
+            <ArrowUp className="w-4 h-4" />
           </motion.button>
         )}
       </AnimatePresence>

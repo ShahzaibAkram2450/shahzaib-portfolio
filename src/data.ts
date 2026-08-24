@@ -8,43 +8,67 @@ import { Project, Experience, Education, SkillGroup, Certification } from "./typ
 export const BIO = {
   name: "Shahzaib Muhammad Akram",
   title: "Software Engineer",
-  subtitle: "i'm shahzaib. i write the code that connects things — from full-stack web & mobile apps to real-time drone telemetry and highly resilient cloud architectures.",
+  subtitle: "i'm shahzaib. i build full-stack web and mobile systems, AI-driven automation pipelines, real-time voice and telemetry platforms, and resilient cloud architectures.",
   bullets: [
-    "building production-ready mobile and web applications with bulletproof state management",
-    "architecting high-availability infrastructure on AWS with decoupled secure network topologies",
+    "building production-ready full-stack applications with React, Next.js, Node.js, and React Native",
+    "architecting AI voice agents and dispute automation workflows with OpenAI Realtime and Amazon Chime",
     "engineering low-latency remote communication layers integrating MAVLink protocols & WebRTC video streams"
   ],
-  longerVersion: "I am a final-year Software Engineering student at FAST-NUCES, graduating in June 2026, with a strong focus on full-stack development, cloud infrastructure, DevOps, and AI-powered systems. I enjoy building scalable applications that combine modern web technologies with real-world engineering challenges, ranging from cloud-native platforms to autonomous drone systems.",
+  longerVersion: "I am a Software Engineering student at FAST-NUCES (2022–2026) with extensive experience across full-stack engineering, AI automation, cloud infrastructure, and real-time distributed systems. At Xandec, I engineered the MVM Portal automating NSA medical billing dispute workflows and built an AI outbound voice agent with OpenAI Realtime and Amazon Chime. Combined with mobile engineering at Aartec, web platforms at Nexium, and a Cloud-Connected Drone-as-a-Service (DaaS) platform, I specialize in shipping robust software that bridges intuitive interfaces with complex backends.",
   contact: {
     phone: "+92 319 2209880",
     email: "shahzaibakram819@gmail.com",
     github: "https://github.com/ShahzaibAkram2450",
-    linkedin: "https://www.linkedin.com/in/shahzaib-muhammad-akram-522829305/",
-    location: "Rawalpindi, Pakistan"
+    linkedin: "https://linkedin.com/in/shahzaibmakram",
+    location: "Islamabad / Rawalpindi, Pakistan"
   }
 };
 
 export const PROJECTS: Project[] = [
   {
-    id: "fyp-drone",
-    title: "FYP: Cloud-Connected Drone-as-a-Service",
-    tagline: "Platform enabling Beyond Visual Line of Sight (BVLOS) drone operations using MQTT & WebRTC",
+    id: "nsa-portal",
+    title: "No Surprises Act (NSA) Claims & IDR Portal",
+    tagline: "Dispute workflow system with Gmail intake, OpenAI PDF claim extraction & DOCX brief generation",
     period: "2026",
-    tech: ["Python", "React.js", "AWS", "OpenCV", "MAVLink", "MQTT", "WebRTC"],
+    tech: ["MERN", "OpenAI", "Gmail OAuth", "Google Drive", "Microsoft Teams", "Node.js", "MongoDB"],
     bullets: [
-      "Engineered end-to-end software platform enabling Beyond Visual Line of Sight (BVLOS) drone operations using MQTT and Python for low-latency telemetry streaming.",
+      "Engineered a full-stack dispute workflow system that ingests NSA/IDR emails, extracts claim data with OpenAI, generates DOCX briefs, and surfaces past-due filing alerts with configurable email and Teams notifications.",
+      "Split the backend into API and worker processes so background extraction and sync jobs run independently of the request API under live daily case volume.",
+      "Integrated Gmail OAuth intake and Google Drive synchronization for seamless automated claim file archiving."
+    ]
+  },
+  {
+    id: "ai-call-agent",
+    title: "AI Outbound Call Agent",
+    tagline: "Outbound AI voice agent bridging PSTN calls with OpenAI Realtime for payment follow-ups",
+    period: "2026",
+    tech: ["React", "TypeScript", "Node.js", "OpenAI Realtime", "Amazon Chime", "AWS"],
+    bullets: [
+      "Built an outbound AI voice agent for post-determination payment follow-ups, bridging PSTN calls via Amazon Chime with OpenAI Realtime for live conversation, tool-driven case retrieval, and configurable call flows.",
+      "Engineered real-time bidirectional audio streaming over WebSockets with dynamic case context injection directly from the dispute portal.",
+      "Implemented automated fallback handling and call disposition logging for high-reliability enterprise outbound dialing."
+    ]
+  },
+  {
+    id: "fyp-drone",
+    title: "FYP: Cloud-Connected Drone-as-a-Service (DaaS)",
+    tagline: "BVLOS drone platform with custom GCS, integrating MQTT, WebRTC, and OpenCV for telemetry & inspection",
+    period: "2026",
+    tech: ["Python", "React", "AWS", "OpenCV", "MAVLink", "MQTT", "WebRTC"],
+    bullets: [
+      "Engineered a BVLOS drone platform with custom GCS, integrating MQTT, WebRTC, and OpenCV for real-time telemetry, video streaming, and autonomous inspection.",
       "Developed custom Ground Control Station (GCS) processing real-time telemetry via MAVLink and integrated WebRTC for live video streaming with sub-second latency.",
       "Implemented automated waypoint navigation for autonomous flight mapping and integrated computer vision algorithms for real-time solar panel defect inspection."
     ]
   },
   {
     id: "scalable-web",
-    title: "Highly Available, Scalable Web Application",
-    tagline: "Student records management system deployed across multiple AWS Availability Zones",
+    title: "AWS-Based Highly Available Web App",
+    tagline: "Scalable student records system utilizing EC2, RDS, and Auto Scaling across Multiple AZs",
     period: "2026",
-    tech: ["AWS", "EC2", "RDS", "Auto Scaling", "Load Balancing", "VPC", "Secrets Manager"],
+    tech: ["AWS", "EC2", "RDS", "Auto Scaling", "Load Balancing", "VPC", "IAM"],
     bullets: [
-      "Architected and deployed highly available student records management system on AWS using EC2, RDS, Application Load Balancer, and Auto Scaling groups.",
+      "Architected a scalable student records system utilizing EC2, RDS, and Auto Scaling across Multiple AZs, implementing strict VPC isolation and IAM security.",
       "Implemented security best practices including multi-AZ subnet isolation, private database layers, AWS Secrets Manager credentials, and custom IAM Roles.",
       "Configured predictive scaling policies with simulated ApacheBench load testing ensuring uninterrupted service for thousands of concurrent users."
     ]
@@ -52,39 +76,42 @@ export const PROJECTS: Project[] = [
   {
     id: "secure-e2ee",
     title: "Secure E2EE Communication System",
-    tagline: "Encrypted messaging and file sharing incorporating hybrid cryptography and customized keys",
+    tagline: "End-to-end encrypted messaging implementing hybrid cryptography & custom key exchange",
     period: "2025",
-    tech: ["Node.js", "Express", "Socket.io", "Cryptography", "AES/RSA", "Diffie-Hellman"],
+    tech: ["Node.js", "Cryptography", "Socket.IO", "AES-256", "RSA", "Diffie-Hellman"],
     bullets: [
-      "Built an end-to-end encrypted messaging and file sharing system implementing hybrid cryptography protocols.",
+      "Developed an end-to-end encrypted messaging system implementing hybrid cryptography, custom key exchange protocols, and robust attack defense mechanisms.",
       "Designed custom key exchange mechanisms using asymmetric and symmetric key pairs, ensuring perfect forward secrecy.",
-      "Implemented defense-in-depth measures protecting active web sockets against spoofing and playback exploits."
-    ]
-  },
-  {
-    id: "freefuel",
-    title: "FreeFuel System",
-    tagline: "Solar energy solution manager featuring granular role-based access controls",
-    period: "2024",
-    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "REST APIs"],
-    bullets: [
-      "Created dynamic web application for managing solar energy solutions with role-based access control for buyers, sellers, and administrators.",
-      "Implemented secure JWT authentication, RESTful routing, and efficient database query aggregation inside a MERN stack."
+      "Implemented defense-in-depth measures protecting active web sockets against spoofing and replay exploits."
     ]
   },
   {
     id: "contapp",
-    title: "ContApp Mobile Product",
-    tagline: "Full-stack contact and simple payment platform deployed securely",
+    title: "ContApp Mobile Application",
+    tagline: "Full-stack mobile application featuring Firebase Authentication, payment processing & secure backend",
     period: "2025",
-    tech: ["React Native", "MongoDB", "Firebase Auth", "Express.js", "Payment Gateways"],
+    tech: ["React Native", "MongoDB", "Firebase", "Express.js", "Payment Gateways"],
     bullets: [
-      "Built and optimized full-stack mobile application featuring seamless integration with Firebase OAuth, MongoDB storage, and live payment processing engines."
+      "Built a full-stack mobile application featuring Firebase Authentication, an integrated payment gateway, and secure backend infrastructure.",
+      "Configured production Android APK builds with optimal cross-platform performance and responsive mobile UI."
     ]
   }
 ];
 
 export const EXPERIENCE: Experience[] = [
+  {
+    id: "xandec",
+    role: "Full Stack Developer Intern",
+    company: "Xandec",
+    location: "Islamabad, Pakistan (Hybrid)",
+    period: "Jun. 2026 – Present",
+    type: "Hybrid",
+    bullets: [
+      "Built the MVM Portal (React, Node.js/Express, MongoDB) to automate NSA medical billing dispute workflows across Open Negotiation, IDR, and determinations—integrating Gmail intake, OpenAI PDF extraction, and Google Drive sync.",
+      "Split the backend into API and worker processes so background extraction and sync jobs run independently of the request API under live daily case volume.",
+      "Developed an AI outbound call agent (React, OpenAI Realtime, Amazon Chime) that dials payers for post-determination payment follow-ups, bridging PSTN audio with scripted flows and on-demand case retrieval from the portal."
+    ]
+  },
   {
     id: "aartec",
     role: "Full Stack Software Developer",
@@ -93,9 +120,9 @@ export const EXPERIENCE: Experience[] = [
     period: "Aug. 2025 – Oct. 2025",
     type: "Remote",
     bullets: [
-      "Developed production-ready mobile applications using React Native (Expo) hooked into a MongoDB backend and continuous integration channel.",
-      "Implemented Firebase Authentication security layers and integrated payment processing APIs for clean user onboarding.",
-      "Configured robust build environments for generating and deploying secure Android APK bundles."
+      "Developed production-ready mobile application using React Native (Expo) with full-stack implementation including MongoDB backend and deployment pipeline.",
+      "Implemented Firebase Authentication and integrated payment processing functionality for enhanced user experience.",
+      "Generated and deployed Android APK builds, ensuring cross-platform compatibility and optimal performance."
     ]
   },
   {
@@ -103,12 +130,12 @@ export const EXPERIENCE: Experience[] = [
     role: "Web Development Intern",
     company: "Nexium",
     location: "Remote",
-    period: "July 2025 – Sept. 2025",
+    period: "Jul. 2025 – Aug. 2025",
     type: "Remote",
     bullets: [
       "Completed intensive AI-focused web development program building real-world applications using Next.js, Tailwind CSS, and Supabase.",
-      "Deployed multiple full-stack setups onto Vercel, fine-tuning database indexes and API endpoints.",
-      "Developed an automated blog summarization tool incorporating Urdu translation APIs and server storage integrations."
+      "Deployed multiple full-stack projects on Vercel, integrating MongoDB and modern cloud technologies.",
+      "Developed blog summarization tool with Urdu translation capabilities and database integration."
     ]
   }
 ];
@@ -118,13 +145,7 @@ export const EDUCATION: Education[] = [
     school: "FAST National University of Computer and Emerging Sciences",
     degree: "Bachelor of Science in Software Engineering",
     location: "Islamabad, Pakistan",
-    period: "Aug. 2022 – Jun. 2026"
-  },
-  {
-    school: "Punjab College of Information Technology",
-    degree: "Pre-Engineering",
-    location: "Pakistan",
-    period: "2020 – 2022"
+    period: "2022 – 2026"
   }
 ];
 
@@ -134,8 +155,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: ["JavaScript", "TypeScript", "Python", "C#", "SQL"]
   },
   {
-    category: "Frontend Stack",
-    items: ["React.js", "Next.js", "React Native", "Expo", "Tailwind CSS", "ShadCN UI"]
+    category: "Frontend",
+    items: ["React.js", "Next.js", "React Native", "Expo", "Tailwind CSS", "shadcn/ui"]
   },
   {
     category: "Backend & Storage",
@@ -143,11 +164,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "DevOps & Cloud",
-    items: ["Docker", "Kubernetes", "Jenkins", "AWS (EC2, VPC, ALB, Auto Scaling)", "Git", "GitHub", "Vercel", "CI/CD"]
+    items: ["Docker", "Kubernetes", "Jenkins", "AWS (EC2, RDS, ALB, Auto Scaling, VPC, IAM)", "Git", "GitHub", "Vercel", "CI/CD"]
   },
   {
-    category: "Other Protocols & Domains",
-    items: ["MERN Stack", "MAVLink", "MQTT", "WebRTC", "End-to-End Encryption", "Agile/Scrum", "Computer Vision"]
+    category: "Other Technologies & Protocols",
+    items: ["MERN Stack", "MAVLink", "MQTT", "WebRTC", "End-to-End Encryption", "Agile/Scrum", "Computer Vision", "OpenAI Realtime", "Amazon Chime"]
   }
 ];
 
@@ -155,14 +176,14 @@ export const CERTIFICATIONS: Certification[] = [
   {
     id: "cert-aws",
     name: "AWS Cloud Quest: Cloud Practitioner",
-    issuer: "Amazon Web Services",
+    issuer: "Amazon Web Services (AWS)",
     period: "2026"
   },
   {
     id: "cert-csharp",
     name: "Dive into the Essence of C#",
     issuer: "Microsoft Learn Student Ambassadors (MLSA)",
-    period: "June 2024"
+    period: "2024"
   }
 ];
 

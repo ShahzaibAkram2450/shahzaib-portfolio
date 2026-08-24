@@ -4,18 +4,18 @@
  */
 
 import React, { useState, useEffect, useRef } from "react";
-import { Search, Terminal, Mail, Phone, Sun, Moon, Sparkles, X, Star } from "lucide-react";
-import { PROJECTS } from "../data";
+import { Search, Terminal, Mail, Sparkles, X, Star, Bot, ExternalLink } from "lucide-react";
+import { PROJECTS, BIO } from "../data";
+import { SessionType } from "./InteractiveTerminal";
 
 interface CommandPaletteProps {
-  onRunSimulation: (id: "drone" | "cryptography" | "cloud") => void;
+  onRunSimulation: (id: SessionType) => void;
 }
 
 export default function CommandPalette({ onRunSimulation }: CommandPaletteProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const overlayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -35,7 +35,6 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
       setSelectedIndex(0);
-      // Disable scrolling body
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -51,26 +50,35 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
       root.classList.add("dark");
       localStorage.setItem("portfolio-theme", "dark");
     }
-    // force state update in any toggle representation
     window.dispatchEvent(new Event("storage"));
     setIsOpen(false);
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("shahzaibakram819@gmail.com");
-    alert("Copied email: shahzaibakram819@gmail.com");
+    navigator.clipboard.writeText(BIO.contact.email);
     setIsOpen(false);
   };
 
   const commands = [
     {
+      id: "run-ai-agent",
+      title: "Simulate AI Outbound Voice Agent",
+      subtitle: "Execute OpenAI Realtime + Amazon Chime PSTN audio pipeline",
+      icon: <Bot className="w-4 h-4 text-emerald-500" />,
+      action: () => {
+        onRunSimulation("ai-agent");
+        const el = document.getElementById("sandbox-simulator");
+        el?.scrollIntoView({ behavior: "smooth" });
+      }
+    },
+    {
       id: "run-drone",
-      title: "Simulate Drone GCS session",
+      title: "Simulate Drone GCS Session",
       subtitle: "Execute WebRTC & telemetry pipeline log scanner",
-      icon: <Terminal className="w-4 h-4 text-emerald-500" />,
+      icon: <Terminal className="w-4 h-4 text-indigo-400" />,
       action: () => {
         onRunSimulation("drone");
-        const el = document.getElementById("terminal-simulator");
+        const el = document.getElementById("sandbox-simulator");
         el?.scrollIntoView({ behavior: "smooth" });
       }
     },
@@ -78,10 +86,10 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
       id: "run-crypto",
       title: "Simulate Cryptographic Secure Handshake",
       subtitle: "Demonstrate asymmetric key exchange & E2EE messaging",
-      icon: <Terminal className="w-4 h-4 text-indigo-400" />,
+      icon: <Terminal className="w-4 h-4 text-purple-400" />,
       action: () => {
         onRunSimulation("cryptography");
-        const el = document.getElementById("terminal-simulator");
+        const el = document.getElementById("sandbox-simulator");
         el?.scrollIntoView({ behavior: "smooth" });
       }
     },
@@ -92,7 +100,7 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
       icon: <Terminal className="w-4 h-4 text-amber-500" />,
       action: () => {
         onRunSimulation("cloud");
-        const el = document.getElementById("terminal-simulator");
+        const el = document.getElementById("sandbox-simulator");
         el?.scrollIntoView({ behavior: "smooth" });
       }
     },
@@ -104,9 +112,18 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
       action: handleToggleTheme
     },
     {
+      id: "open-linkedin",
+      title: "Visit LinkedIn Profile",
+      subtitle: "linkedin.com/in/shahzaibmakram",
+      icon: <ExternalLink className="w-4 h-4 text-blue-500" />,
+      action: () => {
+        window.open(BIO.contact.linkedin, "_blank", "noopener,noreferrer");
+      }
+    },
+    {
       id: "copy-email-address",
-      title: "Copy Shahzaib's Business Email",
-      subtitle: "shahzaibakram819@gmail.com",
+      title: "Copy Shahzaib's Email",
+      subtitle: BIO.contact.email,
       icon: <Mail className="w-4 h-4 text-zinc-500" />,
       action: handleCopyEmail
     }
@@ -115,7 +132,7 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
   // Dynamic projects shortcuts matching criteria
   const projectCommands = PROJECTS.map((proj) => ({
     id: `project-${proj.id}`,
-    title: `Navigate to: ${proj.title}`,
+    title: `Project: ${proj.title}`,
     subtitle: proj.tagline,
     icon: <Star className="w-4 h-4 text-amber-500 fill-amber-500/10" />,
     action: () => {
@@ -135,10 +152,10 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
   const handleArrowNav = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
+      setSelectedIndex((prev) => (prev + 1) % (filteredItems.length || 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % (filteredItems.length || 1));
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (filteredItems[selectedIndex]) {
@@ -154,90 +171,96 @@ export default function CommandPalette({ onRunSimulation }: CommandPaletteProps)
       <button
         id="cmd-palette-launcher"
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-3 py-1.5 md:px-3 text-[11px] font-mono border rounded-lg transition-all duration-150
+        className="flex items-center gap-2 px-3 py-1.5 text-[11px] font-mono border rounded-lg transition-all duration-150
                    bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-zinc-700
-                   dark:bg-zinc-900/60 dark:hover:bg-zinc-950 dark:border-zinc-800 dark:text-zinc-400 select-none shadow-sm shrink-0"
+                   dark:bg-zinc-900/60 dark:hover:bg-zinc-950 dark:border-zinc-800 dark:text-zinc-400 select-none shadow-sm shrink-0 cursor-pointer"
+        title="Open Command Palette (Ctrl+K or ⌘K)"
       >
-        <Search className="w-3.5 h-3.5 opacity-60 text-zinc-500" />
-        <span className="hidden md:inline">Command Palette</span>
-        <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[9px] rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-850 font-serif leading-none shadow-sm">
-          Ctrl K
+        <Search className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">Command Palette</span>
+        <kbd className="hidden sm:inline px-1 py-0.5 text-[9px] bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded text-zinc-500">
+          ⌘K
         </kbd>
       </button>
 
-      {/* Actual Overlay Modal */}
+      {/* Modal Dialog */}
       {isOpen && (
         <div
-          ref={overlayRef}
-          onClick={(e) => e.target === overlayRef.current && setIsOpen(false)}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] md:pt-[15vh] px-4 bg-zinc-950/40 dark:bg-zinc-950/70 backdrop-blur-[2px]"
+          id="cmd-palette-backdrop"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center pt-20 sm:pt-28 px-4"
         >
-          <div className="w-full max-w-lg border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 overflow-hidden shadow-2xl flex flex-col max-h-[70vh] animate-fade-in">
-            {/* Search Top Input */}
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-zinc-100 dark:border-zinc-850">
-              <Search className="w-4 h-4 text-zinc-400 select-none shrink-0" />
+          <div
+            id="cmd-palette-dialog"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+          >
+            {/* Input Bar */}
+            <div className="flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+              <Search className="w-4 h-4 text-zinc-400" />
               <input
                 ref={inputRef}
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setSelectedIndex(0);
+                }}
                 onKeyDown={handleArrowNav}
-                placeholder="Search commands, shortcuts, or projects..."
-                className="w-full bg-transparent focus:outline-none text-[12px] font-mono text-zinc-900 dark:text-zinc-100 placeholder-zinc-400"
+                placeholder="Type a command or jump to project..."
+                className="w-full bg-transparent text-xs font-mono text-zinc-800 dark:text-zinc-200 placeholder-zinc-400 focus:outline-none"
               />
               <button
-                id="cmd-palette-close"
                 onClick={() => setIsOpen(false)}
-                className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 transition-colors"
+                className="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Suggestions / Results */}
-            <div className="flex-1 overflow-y-auto p-2 scrollbar-thin">
+            {/* List */}
+            <div className="max-h-72 overflow-y-auto p-2 font-mono text-xs space-y-1">
               {filteredItems.length === 0 ? (
-                <div className="py-8 text-center text-zinc-500 text-xs font-mono">
-                  No matching services or shortcuts found.
+                <div className="p-4 text-center text-zinc-400 text-[11px]">
+                  No matching commands or projects found.
                 </div>
               ) : (
-                filteredItems.map((item, idx) => {
-                  const isSelected = idx === selectedIndex;
-                  return (
-                    <div
-                      id={`cmd-item-${item.id}`}
-                      key={item.id}
-                      onClick={() => {
-                        item.action();
-                        setIsOpen(false);
-                      }}
-                      onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`flex items-start gap-3.5 px-3.5 py-3 rounded-lg cursor-pointer transition-all duration-150 select-none
-                        ${isSelected
-                          ? "bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950"
-                          : "text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
-                        }`}
-                    >
-                      <div className="shrink-0 mt-0.5">{item.icon}</div>
-                      <div className="overflow-hidden">
-                        <div className="text-[11px] font-mono font-medium truncate">{item.title}</div>
-                        <div className={`text-[9px] truncate transition-colors duration-150 ${isSelected ? "text-zinc-400 dark:text-zinc-600" : "text-zinc-500"}`}>
+                filteredItems.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    onClick={() => {
+                      item.action();
+                      setIsOpen(false);
+                    }}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                    className={`flex items-center justify-between p-2.5 rounded-lg cursor-pointer transition-colors ${
+                      idx === selectedIndex
+                        ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
+                        : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-850"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="shrink-0">{item.icon}</div>
+                      <div className="truncate">
+                        <div className="font-medium truncate text-xs">{item.title}</div>
+                        <div className="text-[10px] text-zinc-400 dark:text-zinc-500 truncate">
                           {item.subtitle}
                         </div>
                       </div>
                     </div>
-                  );
-                })
+                    {idx === selectedIndex && (
+                      <span className="text-[9px] text-zinc-400 hidden sm:inline font-sans">
+                        Press ↵
+                      </span>
+                    )}
+                  </div>
+                ))
               )}
             </div>
 
-            {/* Command Palette Keyboard Controls Guide Footer */}
-            <div className="px-4 py-2 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-850/80 text-[9px] font-mono text-zinc-400 select-none flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <span>↑↓ navigate</span>
-                <span>•</span>
-                <span>⏎ select</span>
-              </span>
-              <span>esc to cancel</span>
+            {/* Footer */}
+            <div className="px-4 py-2 bg-zinc-50 dark:bg-zinc-950/60 border-t border-zinc-100 dark:border-zinc-800 text-[10px] text-zinc-400 font-mono flex items-center justify-between">
+              <span>Navigate with ↑ ↓ • Select ↵</span>
+              <span>ESC to close</span>
             </div>
           </div>
         </div>

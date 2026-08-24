@@ -19,7 +19,7 @@ export interface Experience {
   company: string;
   location: string;
   period: string;
-  type: "Remote" | "Onsite";
+  type: "Remote" | "Onsite" | "Hybrid";
   bullets: string[];
 }
 
